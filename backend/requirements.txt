@@ -1,0 +1,49 @@
+# Core Django
+Django
+djangorestframework
+
+# Authentication
+djangorestframework-simplejwt
+
+# Database
+psycopg2-binary
+
+# Filtering & Pagination
+django-filter
+
+# API Documentation
+drf-spectacular
+
+# CORS
+django-cors-headers
+
+# Environment Variables
+python-decouple
+
+# Redis
+redis
+
+# Background Tasks
+celery
+
+# Image Processing
+Pillow
+
+# Storage (MinIO Compatible)
+django-storages
+boto3
+
+# Security
+django-ratelimit
+
+# Development
+ipython
+
+# Testing
+pytest
+pytest-django
+factory-boy
+
+# Production
+gunicorn
+whitenoise
