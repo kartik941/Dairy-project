@@ -77,6 +77,8 @@ INSTALLED_APPS = [
     "inventory",
     "analytics",
     "common",
+    "addresses",
+    "carts"
 ]
 
 MIDDLEWARE = [
