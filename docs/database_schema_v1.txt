@@ -1,0 +1,35 @@
+After that, our implementation order should be:
+
+1. Address
+2. Cart + CartItem
+3. Order + OrderItem
+4. InventoryTransaction
+5. Review
+6. PartnerOrder
+7. APIs
+
+
+
+
+
+User
+│
+├── Address
+├── Cart
+│    └── CartItem
+│
+├── Order
+│    └── OrderItem
+│
+└── Review
+
+Product
+│
+├── ProductImage
+├── Review
+└── InventoryTransaction
+
+Partner
+│
+└── PartnerOrder
+     └── PartnerOrderItem
