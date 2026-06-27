@@ -12,6 +12,7 @@ import CreamDrips from '../pages/CreamDrips';
 import Login from '../pages/Login';
 import {AdminDashboard} from '../pages/AdminDashboard';
 import Cart from '../pages/Cart';
+import Checkout from '../pages/Checkout';
 
 export default function AppRoutes() {
   return (
@@ -26,6 +27,7 @@ export default function AppRoutes() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<div>Register Page</div>} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
         </Route>
 
         {/* 2. ADMIN PROTECTED ROUTES (Sirf admin dekh sake) */}
