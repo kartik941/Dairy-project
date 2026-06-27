@@ -1,43 +1,42 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // Layouts
 import PublicLayout from '../layouts/PublicLayout';
-import AdminLayout from '../layouts/AdminLayout';
 
-// Pages Placeholder
+// Pages
 import Home from '../pages/Home';
 import Products from '../pages/Products';
 import CreamDrips from '../pages/CreamDrips';
 import Login from '../pages/Login';
-import {AdminDashboard} from '../pages/AdminDashboard';
 import Cart from '../pages/Cart';
 import Checkout from '../pages/Checkout';
+import Register from '../pages/Register';
+import Profile from '../pages/Profile';
 
+//feature
+// ❌ PURANA ACCIDENT PATH: import PartnerDashboard from './features/partner/PartnerDashboard';
+//  SAHI DIRECTORY PATCH OVERRIDE:
+import PartnerDashboard from '../features/partner/PartnerDashboard';
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         
-        {/* 1. PUBLIC ROUTES (Sab ke liye visible hain) */}
+        {/* 1. PUBLIC ROUTES (Is group ke andar jo bhi aayega, sabpe NAV BAR dikhega) */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/creamdrips" element={<CreamDrips />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<div>Register Page</div>} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
-        </Route>
+          <Route path="/register" element={<Register />} />
 
-        {/* 2. ADMIN PROTECTED ROUTES (Sirf admin dekh sake) */}
-        {/* Baad me jab dost auth api banayega tab yahan Guard lagayenge */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="inventory" element={<div>Inventory Table Component</div>} />
-          <Route path="users" element={<div>User Management Component</div>} />
-          <Route path="reports" element={<div>Reports & Analytics Charts</div>} />
+          <Route path="/profile" element={<Profile />} />
+
+          <Route path="/partner/dashboard" element={<PartnerDashboard />} />
+
         </Route>
 
         {/* 404 Page Not Found */}

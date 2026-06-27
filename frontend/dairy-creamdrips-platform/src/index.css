@@ -1,1 +1,264 @@
 @import "tailwindcss";
+
+/* --- 1. CORE THEME COLORS (Premium Global Framework Setup) --- */
+:root {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --bg-app: #030712;      /* Futuristic Dark Midnight Carbon Core */
+  --bg-card: #0b0f19;     /* Ultra Luxury Elevated Card Layer */
+  --text-main: #f8fafc;    /* Clean High-Contrast Readable Snow White */
+  --text-muted: #94a3b8;   /* Sleek Silver Metallic details */
+  --border-color: #1f2937; /* Deep Charcoal Structural Borders */
+}
+
+/* --- 2. DYNAMIC COLORFUL SHADOW ANIMATIONS KEYFRAMES --- */
+@keyframes neonGlow {
+  0% {
+    box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.45), 0 10px 20px -10px rgba(168, 85, 247, 0.35);
+  }
+  50% {
+    box-shadow: 0 15px 35px -5px rgba(236, 72, 153, 0.5), 0 10px 20px -10px rgba(59, 130, 246, 0.4);
+  }
+  100% {
+    box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.45), 0 10px 20px -10px rgba(168, 85, 247, 0.35);
+  }
+}
+
+@keyframes slowFluidBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- 3. GLOBAL RESET AND CSS LAYER OVERRIDES --- */
+body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body, .dark main, .dark div[class*="bg-slate-50"], .dark div[class*="bg-slate-100/50"] {
+  background-color: var(--bg-app) !important;
+}
+
+/* Base Transition Reset for layout elements - strictly ignoring Toastify modules to avoid lag */
+div[class*="bg-white"]:not([class*="Toastify"]), 
+section, 
+.bg-white:not([class*="Toastify"]), 
+div[class*="bg-slate-900"]:not([class*="Toastify"]), 
+article {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); 
+}
+
+/* 🔥 FIXED: TRIGGER NEON GLOW EXCLUDING TOASTIFY ELEMENTS FROM ANIMATION TRAILS TO ELIMINATE HOVER LAG */
+div[class*="bg-white"]:not([class*="Toastify"]):hover, 
+section:hover, 
+.bg-white:not([class*="Toastify"]):hover, 
+div[class*="bg-slate-900"]:not([class*="Toastify"]):hover, 
+div[class*="rounded-2xl"]:not([class*="Toastify"]):hover,
+div[class*="rounded-3xl"]:not([class*="Toastify"]):hover {
+  animation: neonGlow 4s ease-in-out infinite !important;
+  transform: translateY(-4px); 
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.dark nav, 
+.dark div[class*="bg-white"]:not([class*="Toastify"]), 
+.dark div[class*="bg-white\/70"], 
+.dark section[class*="bg-white"],
+.dark div[class*="bg-slate-50"]:not([class*="bg-amber-50"]):not([class*="bg-blue-50"]) {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-main) !important;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6, 
+.dark span:not([class*="text-blue-400"]), .dark label, .dark div:not([class*="Toastify"]) {
+  color: var(--text-main);
+}
+.dark p, .dark span[class*="text-slate-400"], .dark span[class*="text-slate-500"], .dark p[class*="text-slate-600"] {
+  color: var(--text-muted) !important;
+}
+
+/* --- 4. HERO BACKGROUND COLOR TRANSFORM --- */
+section[class*="bg-gradient-to-r"], div[class*="rounded-3xl"] {
+  background: linear-gradient(-45deg, #f0f7ff, #e0e7ff, #fae8ff, #f0fdf4) !important;
+  background-size: 400% 400% !important;
+  animation: slowFluidBg 12s ease infinite !important;
+}
+
+.dark section[class*="bg-gradient-to-r"],
+.dark div[class*="rounded-3xl"] {
+  background: linear-gradient(-45deg, #040814, #0a1224, #12071f, #031412) !important; 
+  background-size: 400% 400% !important;
+  animation: slowFluidBg 12s ease infinite !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+/* --- 5. CREAMDRIPS SECTION VISIBILITY AT DARK MODE --- */
+section[class*="from-pink-50"], div[class*="from-pink-50"] {
+  background-image: linear-gradient(to right, #fdf2f8, #fce7f3) !important;
+}
+
+.dark section[class*="from-pink-50"], .dark div[class*="from-pink-50"], .dark section[class*="bg-pink-50"] {
+  background-image: linear-gradient(to right, #180914, #1c0b15, #140710) !important; 
+  border: 1.5px solid #4c1d3d !important;
+}
+.dark .text-pink-600, .dark p[class*="text-pink-600"], .dark span[class*="text-pink-600"] {
+  color: #f472b6 !important; 
+}
+
+/* --- 6. TOP-RIGHT CORNER QUANTITY BADGES IN DARK VIEW --- */
+span[class*="absolute top-2 right-2"], span[class*="absolute top-"], div[class*="absolute top-2 right-2"] span {
+  z-index: 40 !important;
+  font-weight: 900 !important;
+}
+
+.dark span[class*="bg-white/90"], .dark span[class*="bg-white"], .dark span[class*="absolute top-2 right-2"] {
+  background-color: #2563eb !important; 
+  color: #ffffff !important;            
+  border: 1.5px solid #60a5fa !important;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.8) !important;
+}
+
+/* --- 7. PENDING PICKUP BADGE SYSTEM (DARK MODE HIGH VISIBILITY) --- */
+span[class*="bg-amber-50"] {
+  background-color: #fef3c7 !important;
+  color: #d97706 !important;
+  border-color: #fde68a !important;
+}
+
+.dark span[class*="bg-amber-50"], .dark span[class*="text-amber-600"], .dark span[class*="border-amber-300"] {
+  background-color: #2d1e0d !important; 
+  color: #fbbf24 !important;            
+  border: 1.5px solid #b45309 !important; 
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3) !important;
+}
+
+/* --- 8. 🔥 FIXED: CUSTOMER V.I.P BADGE VISIBILITY AT DARK MODE --- */
+.dark span[class*="bg-blue-50"] {
+  background-color: #1e293b !important; /* Premium Slate backing */
+  color: #60a5fa !important;            /* Electric glowing blue text */
+  border: 1px solid #334155 !important;
+}
+
+/* --- 9. PRODUCTS INPUT SEARCH FILTERS HIGH-CONTRAST --- */
+input, select, textarea {
+  border: 1.5px solid #cbd5e1 !important; 
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+input::placeholder {
+  color: #64748b !important; 
+  font-weight: 600;
+}
+
+.dark input, .dark select {
+  background-color: #111827 !important;
+  border: 1.5px solid #374151 !important;
+  color: #ffffff !important;
+}
+
+/* --- 10. ACTION CONTROLS BUTTONS HOVER SHADERS --- */
+.dark button[class*="bg-slate-900"]:not([type="button"]), 
+.dark button[class*="bg-blue-600"]:not([type="button"]), 
+.dark a[class*="bg-blue-600"] {
+  border: 1.5px solid #3b82f6 !important; 
+  background-color: #111827 !important; 
+  color: #3b82f6 !important; 
+}
+
+.dark button[class*="bg-slate-900"]:not([type="button"]):hover, 
+.dark button[class*="bg-blue-600"]:not([type="button"]):hover, 
+.dark a[class*="bg-blue-600"]:hover {
+  background-color: #2563eb !important; 
+  color: #ffffff !important; 
+  border-color: #60a5fa !important; 
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6) !important; 
+}
+
+
+
+/* --- 12. SYSTEM LOGISTICS & SCROLLBARS --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-app); }
+::-webkit-scrollbar-thumb { background: #1864c0; border-radius: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #1f2937; }
+
+.dark span[class*="bg-emerald-50"] {
+  background-color: rgba(6, 78, 59, 0.4) !important; 
+  color: #34d399 !important;                         
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+}
+/* ==========================================
+   🚀 TOASTIFY SYSTEM REMOVED CLEANLY
+   ========================================== */
+.Toastify__toast-container,
+.Toastify__toast,
+div[class*="Toastify"] {
+  display: none !important;
+}
+
+/* ==========================================
+   🔥 PREMIUM LIMIT ALERT LOOK (LIGHT & DARK ACCENTS)
+   ========================================== */
+
+/* Light Mode me bhi isko ekdum bold, high-contrast dark texture background aur bright accent diya hai */
+:root:not(.dark) div[class*="bg-amber-50"], 
+:root:not(.dark) span[class*="bg-amber-50"],
+:root:not(.dark) .order-limit-banner {
+  background-color: #0f172a !important; /* Premium Obsidian Dark Base */
+  color: #f59e0b !important;            /* Vibrant Gold Alert Text */
+  border: 2px solid #334155 !important;  /* Sharp structural metallic border */
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Iske andar chal rahe paragraph ya text labels ko aur clean aur clean-white highlight de di */
+:root:not(.dark) div[class*="bg-amber-50"] p,
+:root:not(.dark) div[class*="bg-amber-50"] span {
+  color: #080b0e !important; /* Snow white internal descriptions */
+  font-weight: 800 !important;
+}
+
+/* Dark mode me bhi yeh solid aur modern glow dynamic ke sath chalega */
+.dark div[class*="bg-amber-50"], 
+.dark span[class*="bg-amber-50"] {
+  background-color: #020617 !important;
+  color: #fbbf24 !important;
+  border: 2px solid #1e293b !important;
+}
+/* ==========================================
+   🔥 FIX: LOYALTY CARD LIGHT MODE CONTRAST OVERRIDE (FROM IMAGE_C86103.PNG)
+   ========================================== */
+
+/* Light mode me jab profile par ye card render hoga, toh isko ekdum premium slate-dark color force kar rahe hain */
+/* Specific class targeting taaki sirf profile ka loyalty block light mode me dark ho sake */
+div[class*="from-slate-900"] {
+  background: linear-gradient(to right, #0f172a, #1e1b4b) !important; /* Rich Dark Space Slate/Navy Layer */
+  border: 1.5px solid #334155 !important;
+}
+
+/* Light mode me text fields ko pure high-contrast crisp rendering di taaki heading blind na ho */
+div[class*="from-slate-900"] h4, 
+div[class*="from-slate-900"] .text-xl,
+div[class*="from-slate-900"] h4[class*="text-white"] {
+  color: #ffffff !important; /* Force Snow White heading text so it stands out */
+  font-weight: 900 !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+div[class*="from-slate-900"] p,
+div[class*="from-slate-900"] span[class*="text-slate-400"] {
+  color: #94a3b8 !important; /* Clean Metallic Grey description text */
+}
+
+div[class*="from-slate-900"] span[class*="text-amber-400"] {
+  color: #fbbf24 !important; /* Vibrant Gold for the loyalty subtitle and star */
+}

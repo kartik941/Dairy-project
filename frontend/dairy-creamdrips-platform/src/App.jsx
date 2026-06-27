@@ -10,7 +10,19 @@ function App() {
       <AppRoutes />
       {/* Global Notifications Handler */}
       
-      <ToastContainer position="top-right" autoClose={3000} />
+     {/* Purane ToastContainer ko is updated structure se replace karo */}
+<ToastContainer 
+  position="top-right"
+  autoClose={3000}
+  hideProgressBar={false}
+  newestOnTop={false}
+  closeOnClick
+  rtl={false}
+  pauseOnFocusLoss
+  draggable
+  pauseOnHover
+  theme="inherit" /* 🔥 'inherit' likhne se ye automatic system theme (Light/Dark) ke sath dhal jayega */
+/>
     </>
   );
 }

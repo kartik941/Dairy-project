@@ -9,16 +9,24 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  // React Hook Form initialization (Spec Page 1) [cite: 23]
+  // React Hook Form initialization (Spec Page 1)
   const { register, handleSubmit, formState: { errors } } = useForm();
 
   // Form Submission Handler (Mock API Integration Layer) 
   const onSubmit = (data) => {
     setIsLoading(true);
     
-    // Fake timeout to mock API delay and show loading state (Spec Page 7) [cite: 174]
+    // Fake timeout to mock API delay and show loading state (Spec Page 7)
     setTimeout(() => {
       setIsLoading(false);
+      
+      // 🔥 FIXED: Storing session in localStorage before routing so navbar reads the profile trigger immediately
+      const mockSession = {
+        fullName: data.email ? data.email.split('@')[0] : 'Harman Bawa',
+        email: data.email || 'customer@drips.com',
+        role: data.email.includes('admin') ? 'Admin' : (data.email.includes('partner') ? 'Partner' : 'Customer')
+      };
+      localStorage.setItem('user_session', JSON.stringify(mockSession));
       
       // Temporary static routing based on email role selection for test
       if (data.email.includes('admin')) {
@@ -26,7 +34,7 @@ export default function Login() {
         navigate('/admin/dashboard'); // Redirect to Admin 
       } else if (data.email.includes('partner')) {
         toast.success('Welcome back, Business Partner! 🤝');
-        navigate('/partner/dashboard'); // Redirect to Partner [cite: 42, 161]
+        navigate('/partner/dashboard'); // Redirect to Partner 
       } else {
         toast.success('Login Successful! Welcome to DairyDrips 🥛');
         navigate('/'); // Redirect to Home for normal customers 
@@ -44,11 +52,11 @@ export default function Login() {
             Welcome Back
           </h2>
           <p className="text-sm text-slate-500">
-            Access your dashboard, products, and premium drips[cite: 6, 10, 104].
+            Access your dashboard, products, and premium drips.
           </p>
         </div>
 
-        {/* Form Container (Spec Page 1) [cite: 23] */}
+        {/* Form Container (Spec Page 1) */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           
           {/* 1. Email Field Input */}
@@ -102,7 +110,7 @@ export default function Login() {
             💡 **Testing Tip**: Type **admin@drips.com** to load Admin panel, or any normal email for Customer view!
           </div>
 
-          {/* 3. Submit Button with Loading State (Spec Page 7) [cite: 174] */}
+          {/* 3. Submit Button with Loading State (Spec Page 7) */}
           <button
             type="submit"
             disabled={isLoading}
@@ -124,7 +132,7 @@ export default function Login() {
           <p className="text-xs text-slate-500">
             Don't have an account?{' '}
             <Link to="/register" className="font-bold text-blue-600 hover:underline">
-              Create free account [cite: 38]
+              Create free account
             </Link>
           </p>
         </div>

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MOCK_PRODUCTS } from '../utils/mockData';
-import { Search, SlidersHorizontal, ShoppingCart, Star } from 'lucide-react';
+import { Search, SlidersHorizontal, ShoppingCart, Star, Check } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 export default function Products() {
@@ -8,13 +8,54 @@ export default function Products() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('default');
+  
+  // Local state taaki cart update hote hi quantities card par instant refresh ho sakein
+  const [localCart, setLocalCart] = useState([]);
+
+  // Load active local cart entries on mount
+  useEffect(() => {
+    const data = JSON.parse(localStorage.getItem('dairy_cart')) || [];
+    setLocalCart(data);
+    
+    // Listening if cart changes from anywhere else
+    const handleSync = () => {
+      setLocalCart(JSON.parse(localStorage.getItem('dairy_cart')) || []);
+    };
+    window.addEventListener('cart_updated', handleSync);
+    return () => window.removeEventListener('cart_updated', handleSync);
+  }, []);
 
   // Categories list extract karna static mock data se
   const categories = ['All', 'Dairy', 'CreamDrips'];
 
-  // Add to Cart handler (Dost jab Redux toolkit setup karega tab connects karenge)
-  const handleAddToCart = (productName) => {
-    toast.success(`${productName} added to cart! 🥛`);
+  // 🔥 UPDATED: Dynamic Add to Cart handler with Object Storage & Sync Counter Logic
+  const handleAddToCart = (product) => {
+    const currentCart = JSON.parse(localStorage.getItem('dairy_cart')) || [];
+    
+    // Check if product already exists inside active stack
+    const existingItemIndex = currentCart.findIndex(item => item.id === product.id);
+
+    if (existingItemIndex > -1) {
+      // Item mil gaya, toh quantity increment karo
+      currentCart[existingItemIndex].quantity += 1;
+    } else {
+      // Naya item hai, quantity initialize karo
+      currentCart.push({ ...product, quantity: 1 });
+    }
+
+    // Save back to browser storage layer
+    localStorage.setItem('dairy_cart', JSON.stringify(currentCart));
+    setLocalCart(currentCart); // Update local component state
+    
+    // Navbar components badge trigger count handler
+    window.dispatchEvent(new Event('cart_updated'));
+    toast.success(`${product.name} added to cart! 🥛`);
+  };
+
+  // Helper function to find active counter count for individual item card visualizer
+  const getItemCountInCart = (productId) => {
+    const found = localCart.find(item => item.id === productId);
+    return found ? found.quantity : 0;
   };
 
   // Filter and Sort Logic handler
@@ -38,7 +79,7 @@ export default function Products() {
         <p className="text-slate-500 text-sm mt-1">Farm fresh organic products and custom premium gelatos.</p>
       </div>
 
-      {/* FILTERS & SEARCH BAR CONTAINER (Page 3 Spec Requirement) */}
+      {/* FILTERS & SEARCH BAR CONTAINER */}
       <div className="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
         
         {/* 1. Search Box input */}
@@ -94,49 +135,67 @@ export default function Products() {
       {/* PRODUCTS DISPLAY GRID */}
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((product) => (
-            <div key={product.id} className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 group">
-              <div className="h-60 overflow-hidden relative bg-slate-100">
-                <img 
-                  src={product.image} 
-                  alt={product.name} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                />
-                {product.unit && (
-                  <span className="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
-                    Pack: {product.unit}
-                  </span>
-                )}
-                <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm">
-                  {product.category}
-                </span>
-              </div>
-              
-              <div className="p-6 space-y-4">
-                <div className="flex justify-between items-start gap-2">
-                  <h3 className="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center gap-1 text-amber-500 text-sm font-bold shrink-0">
-                    <Star size={15} fill="currentColor" /> {product.rating}
-                  </div>
-                </div>
+          {filteredProducts.map((product) => {
+            const currentItemCount = getItemCountInCart(product.id);
+            return (
+              <div key={product.id} className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 group">
+                <div className="h-60 overflow-hidden relative bg-slate-100">
+                  <img 
+                    src={product.image} 
+                    alt={product.name} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  />
+                  
+                  {/* Dynamic Item Counter Badge Over Image Layer */}
+                  {currentItemCount > 0 && (
+                    <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-black px-3 py-1 rounded-xl shadow-md flex items-center gap-1 animate-in zoom-in-50">
+                      <Check size={12} strokeWidth={3} /> Added x{currentItemCount}
+                    </span>
+                  )}
 
-                <div className="flex justify-between items-center pt-4 border-t border-slate-50">
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-black text-slate-900">₹{product.price}</span>
-                    <span className="text-[10px] text-slate-400 font-medium">Inclusive of all taxes</span>
+                  {product.unit && (
+                    <span className="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                      Pack: {product.unit}
+                    </span>
+                  )}
+                  <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm">
+                    {product.category}
+                  </span>
+                </div>
+                
+                <div className="p-6 space-y-4">
+                  <div className="flex justify-between items-start gap-2">
+                    <h3 className="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors">
+                      {product.name}
+                    </h3>
+                    <div className="flex items-center gap-1 text-amber-500 text-sm font-bold shrink-0">
+                      <Star size={15} fill="currentColor" /> {product.rating}
+                    </div>
                   </div>
-                  <button 
-                    onClick={() => handleAddToCart(product.name)}
-                    className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-900 shadow-md shadow-blue-100 transition-all flex items-center gap-1.5"
-                  >
-                    <ShoppingCart size={14} /> Add to Cart
-                  </button>
+
+                  <div className="flex justify-between items-center pt-4 border-t border-slate-50">
+                    <div className="flex flex-col">
+                      <span className="text-2xl font-black text-slate-900">₹{product.price}</span>
+                      <span className="text-[10px] text-slate-400 font-medium">Inclusive of all taxes</span>
+                    </div>
+                    
+                    {/* 🔥 FIXED BUTTON: Passes complete product structural entity object now */}
+                    <button 
+                      onClick={() => handleAddToCart(product)}
+                      className={`px-5 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5 ${
+                        currentItemCount > 0 
+                          ? 'bg-slate-900 text-white hover:bg-blue-600' 
+                          : 'bg-blue-600 text-white hover:bg-slate-900 shadow-blue-100'
+                      }`}
+                    >
+                      <ShoppingCart size={14} /> 
+                      {currentItemCount > 0 ? `Add More (${currentItemCount})` : 'Add to Cart'}
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div className="text-center py-20 bg-white border border-dashed rounded-3xl space-y-2">
