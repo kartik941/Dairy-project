@@ -43,6 +43,8 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend"
     ],
+    "EXCEPTION_HANDLER":
+        "common.exception_handler.custom_exception_handler",
 }
 
 SPECTACULAR_SETTINGS = {
