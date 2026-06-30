@@ -125,7 +125,7 @@ export default function Checkout() {
                     onClick={() => setPickupTime(slot)}
                     className={`p-3 rounded-xl border text-xs font-black transition-all transform active:scale-95 z-10 ${
                       isTimeSelected 
-                        ? '!bg-blue-600 !border-blue-600 !text-white dark:!bg-blue-600 dark:!border-blue-500 dark:!text-white shadow-lg shadow-blue-500/20' 
+                        ? 'bg-blue-600! border-blue-600! text-white! dark:bg-blue-600! dark:border-blue-500! dark:text-white! shadow-lg shadow-blue-500/20' 
                         : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
@@ -155,7 +155,7 @@ export default function Checkout() {
               </div>
             </div>
 
-            <div className="mt-6 p-5 bg-slate-50/50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800/60 rounded-xl min-h-[120px] flex flex-col justify-center transition-all duration-300">
+            <div className="mt-6 p-5 bg-slate-50/50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800/60 rounded-xl min-h-30 flex flex-col justify-center transition-all duration-300">
               {!paymentMethod && (
                 <p className="text-xs font-black text-amber-500 text-center animate-pulse">⚠️ Configuration: Please choose a verification method from the options above.</p>
               )}
@@ -192,7 +192,7 @@ export default function Checkout() {
           <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2 border-b dark:border-slate-800 pb-3">
             <ShoppingBag className="text-blue-600" size={18} /> Booking Summary
           </h3>
-          <div className="space-y-3 max-h-[180px] overflow-y-auto pr-1">
+          <div className="space-y-3 max-h-45 overflow-y-auto pr-1">
             {cartItems.map((item, index) => (
               <div key={index} className="flex justify-between items-center text-xs">
                 <p className="font-bold text-slate-800 dark:text-slate-200">{item.name} (×{item.quantity})</p>

@@ -14,16 +14,19 @@ import Checkout from '../pages/Checkout';
 import Register from '../pages/Register';
 import Profile from '../pages/Profile';
 
-//feature
-// ❌ PURANA ACCIDENT PATH: import PartnerDashboard from './features/partner/PartnerDashboard';
-//  SAHI DIRECTORY PATCH OVERRIDE:
+// 🔥 FIXED PATH: Admin Panel imported directly from the Pages folder matrix
+import AdminDashboard from '../pages/AdminDashboard';
+
+// Partner Gateway Features
+import PartnerLogin from '../features/partner/PartnerLogin';
 import PartnerDashboard from '../features/partner/PartnerDashboard';
+
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         
-        {/* 1. PUBLIC ROUTES (Is group ke andar jo bhi aayega, sabpe NAV BAR dikhega) */}
+        {/* PUBLIC LAYOUT ROUTES */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
@@ -32,11 +35,14 @@ export default function AppRoutes() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/register" element={<Register />} />
-
           <Route path="/profile" element={<Profile />} />
 
+          {/* REGISTERED B2B PARTNER CHANNELS */}
+          <Route path="/partner/login" element={<PartnerLogin />} />
           <Route path="/partner/dashboard" element={<PartnerDashboard />} />
 
+          {/* 👑 MASTER ADMINISTRATIVE CONSOLE PATH */}
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Route>
 
         {/* 404 Page Not Found */}

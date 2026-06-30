@@ -93,7 +93,7 @@ export default function Cart() {
                 <span className="text-xs font-black px-2 text-slate-900 dark:text-white w-6 text-center">{item.quantity}</span>
                 <button onClick={() => handleQuantityChange(item.id, 1)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 transition"><Plus size={14} /></button>
               </div>
-              <p className="text-sm font-black text-slate-900 dark:text-white min-w-[60px] text-right">₹{item.price * item.quantity}</p>
+              <p className="text-sm font-black text-slate-900 dark:text-white min-w-15 text-right">₹{item.price * item.quantity}</p>
               <button onClick={() => handleRemoveItem(item.id, item.name)} className="text-slate-400 hover:text-red-500 transition-colors p-2"><Trash2 size={16} /></button>
             </div>
           </div>
